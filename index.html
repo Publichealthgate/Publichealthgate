@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الصحة العامة | جامعة بنغازي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #062825;
+      --bg-mid: #0b4a44;
+      --bg-light: #0f6b63;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --mint: #a7f3d0;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(167, 243, 208, 0.22);
+      --text-main: #f0fdfa;
+      --text-muted: #99f6e4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #041d1b 0%, #093d38 45%, #0d5c55 75%, #0a4647 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* ========== SPLASH SCREEN ========== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #031917 0%, #0a4b44 50%, #0d7a70 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #splash-screen.hide {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .splash-logo-wrap {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 50px rgba(20, 184, 166, 0.65), 0 15px 35px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseLogo 1.8s ease-in-out infinite;
+    }
+
+    .splash-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .splash-title {
+      margin-top: 22px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #ecfdf5;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+
+    .splash-sub {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: var(--mint);
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ========== STICKY HEADER ========== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, rgba(6, 40, 37, 0.96), rgba(13, 92, 85, 0.96), rgba(6, 40, 37, 0.96));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(167, 243, 208, 0.25);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand img.portal-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 3px;
+      object-fit: contain;
+      box-shadow: 0 0 14px rgba(20, 184, 166, 0.5);
+    }
+
+    .brand img.college-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--mint);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      background: linear-gradient(135deg, #0d9488, #059669);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+    }
+
+    .btn-sm:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+
+    /* ========== NAV TABS ========== */
+    nav.main-nav {
+      max-width: 1100px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.main-nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d1fae5;
+      border: 1px solid rgba(167, 243, 208, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+      color: #042f2e;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(20, 184, 166, 0.4);
+    }
+
+    /* ========== CONTAINER & SECTIONS ========== */
+    main {
+      max-width: 1100px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.92), rgba(15, 118, 110, 0.88));
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(167, 243, 208, 0.16);
+      color: var(--mint);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-card .en-sub {
+      color: #a7f3d0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .hero-card p {
+      color: #ccfbf1;
+      font-size: 0.92rem;
+      max-width: 650px;
+      margin: 0 auto 14px;
+      line-height: 1.7;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.11), rgba(20, 184, 166, 0.08));
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+    }
+
+    .card h3 {
+      color: #ecfdf5;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: #ccfbf1;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .card-click { cursor: pointer; }
+
+    /* ========== FORMS & INPUTS ========== */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      background: rgba(4, 47, 46, 0.72);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(204, 251, 241, 0.6);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+      transition: 0.25s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 40, 37, 0.65);
+      border: 1px solid rgba(167, 243, 208, 0.2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(20, 184, 166, 0.25));
+      border: 1px solid var(--mint);
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    /* ========== MODAL (LOGIN / REGISTER) ========== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 20, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(160deg, #063733, #0b5a53);
+      border: 1px solid var(--mint);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      padding: 18px 12px 30px;
+      color: var(--mint);
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(167, 243, 208, 0.16);
+    }
+
+    footer a {
+      color: #5eead4;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-logo-wrap">
+      <img src="logo.jpg" alt="شعار بوابة الصحة العامة" onerror="this.style.display='none'">
+    </div>
+    <div class="splash-title">بوابة الصحة العامة</div>
+    <div class="splash-sub">كلية الصحة العامة - جامعة بنغازي</div>
+  </div>
+
+  <!-- Sticky Header (in every page) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" onclick="showSection('home')">
+        <img class="portal-logo" src="logo.jpg" alt="بوابة الصحة العامة" onerror="this.style.display='none'">
+        <img class="college-logo" src="college-logo.jpg" alt="كلية الصحة العامة" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>بوابة الصحة العامة</h1>
+          <span>كلية الصحة العامة • جامعة بنغازي</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-sm" href="https://t.me/publichealthgate" target="_blank">تيليجرام ↗</a>
+        <button class="btn-sm" id="auth-btn" onclick="openAuthModal()">تسجيل الدخول</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="main-nav">
+    <button class="nav-btn active" data-tab="home" onclick="showSection('home')">🏠 الرئيسية</button>
+    <button class="nav-btn" data-tab="gpa" onclick="showSection('gpa')">🧮 حاسبة المعدل</button>
+    <button class="nav-btn" data-tab="planner" onclick="showSection('planner')">📚 المخطط الدراسي</button>
+    <button class="nav-btn" data-tab="assistant" onclick="showSection('assistant')">🤖 المساعد الذكي</button>
+    <button class="nav-btn" data-tab="profile" onclick="showSection('profile')">👤 حسابي</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-badge">منصة تعليمية لطلبة كلية الصحة العامة</div>
+        <h2>معاً نحو المعرفة الصحية</h2>
+        <div class="en-sub">Learn Today, Protect Tomorrow</div>
+        <p>مرحباً بك في <strong>بوابة الصحة العامة</strong> — منصتك المتكاملة لحساب المعدل الدراسي، تنظيم مهامك وموادك، وحفظ تقدمك تلقائياً في حسابك الشخصي.</p>
+        <div id="welcome-user" style="font-weight:700; color:#6ee7b7;"></div>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card card-click" onclick="showSection('gpa')">
+          <h3>🧮 حاسبة المعدل (GPA)</h3>
+          <p>أضف موادك وساعاتها ودرجاتك واحصل على معدلك الفصلي فوراً مع حفظها في حسابك.</p>
+        </div>
+        <div class="card card-click" onclick="showSection('planner')">
+          <h3>📚 المخطط الدراسي</h3>
+          <p>سجّل مهامك، مواعيد الامتحانات، والملاحظات الدراسية وتابع إنجازك خطوة بخطوة.</p>
+        </div>
+        <div class="card card-click" onclick="showSection('assistant')">
+          <h3>🤖 المساعد الذكي</h3>
+          <p>إجابات سريعة حول مصطلحات الصحة العامة، طرق المذاكرة، وتنظيم الوقت.</p>
+        </div>
+        <div class="card card-click" onclick="window.open('https://t.me/publichealthgate', '_blank')">
+          <h3>📢 قناة التيليجرام</h3>
+          <p>انضم مباشرة إلى قناة بوابة الصحة العامة لمتابعة الملخصات والتحديثات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPA CALCULATOR -->
+    <section id="gpa" class="page-section">
+      <div class="card">
+        <h3>🧮 حاسبة المعدل الدراسي (محفوظة تلقائياً في حسابك)</h3>
+        <div class="grid-cards" style="margin-top:12px;">
+          <div class="input-group">
+            <label>اسم المادة</label>
+            <input type="text" id="course-name" placeholder="مثال: Epidemiology">
+          </div>
+          <div class="input-group">
+            <label>عدد الساعات</label>
+            <input type="number" id="course-hours" min="1" max="10" value="3">
+          </div>
+          <div class="input-group">
+            <label>الدرجة (من 100)</label>
+            <input type="number" id="course-grade" min="0" max="100" placeholder="مثال: 85">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addCourse()">+ إضافة المادة وحساب المعدل</button>
+        <div id="courses-list"></div>
+        <div class="result-box" id="gpa-result">المعدل التقديري: 0.00% | إجمالي الساعات: 0</div>
+      </div>
+    </section>
+
+    <!-- STUDY PLANNER -->
+    <section id="planner" class="page-section">
+      <div class="card">
+        <h3>📚 المخطط الدراسي والمهام</h3>
+        <div class="input-group" style="margin-top:12px;">
+          <label>المهمة أو الموعد الدراسي</label>
+          <input type="text" id="task-input" placeholder="مثال: مراجعة محاضرة الإحصاء الحيوي">
+        </div>
+        <button class="btn-primary" onclick="addTask()">+ إضافة المهمة</button>
+        <div id="tasks-list"></div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section id="assistant" class="page-section">
+      <div class="card">
+        <h3>🤖 المساعد الذكي لبوابة الصحة العامة</h3>
+        <div class="input-group" style="margin-top:12px;">
+          <label>اكتب سؤالك</label>
+          <textarea id="ai-question" rows="3" placeholder="مثال: كيف أنظم وقتي قبل الامتحانات؟ أو ما هي الصحة العامة؟"></textarea>
+        </div>
+        <button class="btn-primary" onclick="askAssistant()">إرسال السؤال</button>
+        <div class="result-box" id="ai-answer" style="display:none; text-align:right; font-weight:600; font-size:0.95rem; line-height:1.7;"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page-section">
+      <div class="card" id="profile-card">
+        <h3>👤 حساب الطالب</h3>
+        <p id="profile-info" style="margin:10px 0;">قم بتسجيل الدخول لحفظ تقدمك وموادك ومهامك والوصول إليها في أي وقت.</p>
+        <button class="btn-primary" id="profile-action-btn" onclick="openAuthModal()">تسجيل الدخول / إنشاء حساب</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    بوابة الصحة العامة — كلية الصحة العامة، جامعة بنغازي |
+    <a href="https://t.me/publichealthgate" target="_blank">t.me/publichealthgate</a>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">تسجيل الدخول / حساب جديد</h3>
+        <button class="close-btn" onclick="closeAuthModal()">×</button>
+      </div>
+      <div class="input-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="auth-name" placeholder="مثال: رغد نـبّوس">
+      </div>
+      <div class="input-group">
+        <label>الرقم الجامعي (أو اسم المستخدم)</label>
+        <input type="text" id="auth-id" placeholder="مثال: 20241234">
+      </div>
+      <div class="input-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="auth-pass" placeholder="أدخل كلمة المرور">
+      </div>
+      <button class="btn-primary" onclick="loginOrRegister()">دخول وحفظ بياناتي</button>
+      <p style="font-size:0.78rem; color:#99f6e4; margin-top:10px; text-align:center;">
+        يتم حفظ حسابك وجميع بياناتك (المواد، المعدل، المهام) محلياً على جهازك لعدم ضياع تقدمك عند الخروج.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Splash Screen Animation
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hide');
+      }, 1700);
+      loadAppState();
+    });
+
+    // Navigation
+    function showSection(id) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-tab="${id}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Storage Keys
+    const USERS_KEY = 'phg_users_v1';
+    const CURRENT_USER_KEY = 'phg_current_user_v1';
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getCurrentUserId() {
+      return localStorage.getItem(CURRENT_USER_KEY);
+    }
+
+    function getActiveUserData() {
+      const uid = getCurrentUserId();
+      const users = getUsers();
+      if (uid && users[uid]) return users[uid];
+      return { name: 'زائر', id: 'guest', courses: [], tasks: [] };
+    }
+
+    function saveActiveUserData(data) {
+      const uid = getCurrentUserId();
+      if (!uid) return;
+      const users = getUsers();
+      users[uid] = data;
+      saveUsers(users);
+    }
+
+    // Auth Modal
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('open');
+    }
+
+    function loginOrRegister() {
+      const name = document.getElementById('auth-name').value.trim();
+      const id = document.getElementById('auth-id').value.trim();
+      const pass = document.getElementById('auth-pass').value.trim();
+      if (!id || !pass) {
+        alert('الرجاء إدخال الرقم الجامعي وكلمة المرور');
+        return;
+      }
+      const users = getUsers();
+      if (users[id]) {
+        if (users[id].pass !== pass) {
+          alert('كلمة المرور غير صحيحة لهذا الحساب');
+          return;
+        }
+        if (name) users[id].name = name;
+      } else {
+        users[id] = {
+          name: name || id,
+          id,
+          pass,
+          courses: [],
+          tasks: []
+        };
+      }
+      saveUsers(users);
+      localStorage.setItem(CURRENT_USER_KEY, id);
+      closeAuthModal();
+      loadAppState();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      loadAppState();
+    }
+
+    function loadAppState() {
+      const uid = getCurrentUserId();
+      const authBtn = document.getElementById('auth-btn');
+      const welcome = document.getElementById('welcome-user');
+      const profileInfo = document.getElementById('profile-info');
+      const profileBtn = document.getElementById('profile-action-btn');
+
+      if (uid) {
+        const user = getActiveUserData();
+        authBtn.textContent = user.name;
+        welcome.textContent = `أهلاً بك يا ${user.name} — تقدمك محفوظ تلقائياً ✓`;
+        profileInfo.innerHTML = `<strong>الاسم:</strong> ${user.name}<br><strong>الرقم الجامعي:</strong> ${user.id}<br><strong>عدد المواد المحفوظة:</strong> ${user.courses.length}<br><strong>عدد المهام المحفوظة:</strong> ${user.tasks.length}`;
+        profileBtn.textContent = 'تسجيل الخروج';
+        profileBtn.onclick = logoutUser;
+      } else {
+        authBtn.textContent = 'تسجيل الدخول';
+        welcome.textContent = 'سجّل دخولك لحفظ موادك ومعدلك ومهامك تلقائياً.';
+        profileInfo.textContent = 'قم بتسجيل الدخول لحفظ تقدمك وموادك ومهامك والوصول إليها في أي وقت.';
+        profileBtn.textContent = 'تسجيل الدخول / إنشاء حساب';
+        profileBtn.onclick = openAuthModal;
+      }
+      renderCourses();
+      renderTasks();
+    }
+
+    // GPA Functions
+    function addCourse() {
+      const uid = getCurrentUserId();
+      if (!uid) {
+        alert('سجّل دخولك أولاً ليتم حفظ موادك تلقائياً');
+        openAuthModal();
+        return;
+      }
+      const name = document.getElementById('course-name').value.trim();
+      const hours = parseFloat(document.getElementById('course-hours').value);
+      const grade = parseFloat(document.getElementById('course-grade').value);
+      if (!name || isNaN(hours) || isNaN(grade)) {
+        alert('الرجاء إدخال جميع بيانات المادة');
+        return;
+      }
+      const user = getActiveUserData();
+      user.courses.push({ name, hours, grade });
+      saveActiveUserData(user);
+      document.getElementById('course-name').value = '';
+      document.getElementById('course-grade').value = '';
+      renderCourses();
+      loadAppState();
+    }
+
+    function removeCourse(idx) {
+      const user = getActiveUserData();
+      user.courses.splice(idx, 1);
+      saveActiveUserData(user);
+      renderCourses();
+      loadAppState();
+    }
+
+    function renderCourses() {
+      const user = getActiveUserData();
+      const list = document.getElementById('courses-list');
+      list.innerHTML = '';
+      let totalPoints = 0, totalHours = 0;
+      user.courses.forEach((c, i) => {
+        totalPoints += c.grade * c.hours;
+        totalHours += c.hours;
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `<span><strong>${c.name}</strong> — ${c.hours} ساعات | الدرجة: ${c.grade}</span><button class="btn-danger" onclick="removeCourse(${i})">حذف</button>`;
+        list.appendChild(div);
+      });
+      const avg = totalHours ? (totalPoints / totalHours).toFixed(2) : '0.00';
+      document.getElementById('gpa-result').textContent = `المعدل التقديري: ${avg}% | إجمالي الساعات: ${totalHours}`;
+    }
+
+    // Planner Functions
+    function addTask() {
+      const uid = getCurrentUserId();
+      if (!uid) {
+        alert('سجّل دخولك أولاً ليتم حفظ مهامك تلقائياً');
+        openAuthModal();
+        return;
+      }
+      const text = document.getElementById('task-input').value.trim();
+      if (!text) return;
+      const user = getActiveUserData();
+      user.tasks.push({ text, done: false });
+      saveActiveUserData(user);
+      document.getElementById('task-input').value = '';
+      renderTasks();
+      loadAppState();
+    }
+
+    function toggleTask(idx) {
+      const user = getActiveUserData();
+      user.tasks[idx].done = !user.tasks[idx].done;
+      saveActiveUserData(user);
+      renderTasks();
+    }
+
+    function removeTask(idx) {
+      const user = getActiveUserData();
+      user.tasks.splice(idx, 1);
+      saveActiveUserData(user);
+      renderTasks();
+      loadAppState();
+    }
+
+    function renderTasks() {
+      const user = getActiveUserData();
+      const list = document.getElementById('tasks-list');
+      list.innerHTML = '';
+      user.tasks.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `<span onclick="toggleTask(${i})" style="cursor:pointer; text-decoration:${t.done ? 'line-through' : 'none'}; opacity:${t.done ? '0.6' : '1'}">${t.done ? '✅' : '⬜'} ${t.text}</span><button class="btn-danger" onclick="removeTask(${i})">حذف</button>`;
+        list.appendChild(div);
+      });
+    }
+
+    // Simple AI Assistant
+    function askAssistant() {
+      const q = document.getElementById('ai-question').value.trim();
+      const box = document.getElementById('ai-answer');
+      if (!q) return;
+      let reply = 'نصيحة دراسية: قسّم مادتك إلى جلسات مركزة (25 دقيقة مذاكرة + 5 دقائق راحة)، وراجع الملخصات أولاً بأول في قناة بوابة الصحة العامة.';
+      if (q.includes('الصحة العامة') || q.includes('public health')) {
+        reply = 'الصحة العامة (Public Health) هي علم وفن الوقاية من الأمراض، وإطالة العمر، وتعزيز الصحة من خلال الجهود المنظمة للمجتمع.';
+      } else if (q.includes('معدل') || q.includes('gpa')) {
+        reply = 'لحساب معدلك بدقة، أدخل اسم المادة وعدد ساعاتها ودرجتك في تبويب "حاسبة المعدل" وسيتم حفظها تلقائياً في حسابك.';
+      } else if (q.includes('امتحان') || q.includes('تنظيم') || q.includes('وقت')) {
+        reply = 'أفضل خطة قبل الامتحانات: ابدأ بالمواد ذات الساعات الأكبر، استخدم المخطط الدراسي هنا لتسجيل كل فصل تنهيه، وحلّ أسئلة السنوات السابقة.';
+      }
+      box.style.display = 'block';
+      box.textContent = reply;
+    }
+  </script>
+</body>
+</html>
