@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Public Health Gate | بوابة الصحة العامة</title>
+
+  <link rel="icon" type="image/jpeg" href="./1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="بوابة الصحة العامة">
+  <meta name="theme-color" content="#062825">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -243,7 +252,7 @@
   <!-- Splash -->
   <div id="splash-screen">
     <div class="splash-logo-wrap">
-      <img src="1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg" alt="Public Health Gate" onerror="this.style.display='none'">
+      <img src="./1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg" alt="Public Health Gate">
     </div>
     <div class="splash-title">Public Health Gate</div>
     <div class="splash-sub" data-i18n="college">كلية الصحة العامة - جامعة بنغازي</div>
@@ -253,8 +262,8 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand" onclick="showSection('home')">
-        <img class="portal-logo" src="1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg" alt="Portal Logo" onerror="this.style.display='none'">
-        <img class="college-logo" src="IMG_9300.jpeg" alt="College Logo" onerror="this.style.display='none'">
+        <img class="portal-logo" src="./1DA0CCBA-7E4C-4049-9533-5A0E2386A56A.jpeg" alt="Portal Logo">
+        <img class="college-logo" src="./IMG_9300.jpeg" alt="College Logo" onerror="this.style.display='none'">
         <div class="brand-text">
           <h1 data-i18n="portalName">بوابة الصحة العامة</h1>
           <span data-i18n="college">كلية الصحة العامة • جامعة بنغازي</span>
@@ -287,7 +296,7 @@
     </div>
   </div>
 
-  <!-- Nav (Cumulative GPA is the LAST section as requested) -->
+  <!-- Nav -->
   <nav class="main-nav">
     <button class="nav-btn active" data-tab="home" onclick="showSection('home')" data-i18n="navHome">🏠 الرئيسية</button>
     <button class="nav-btn" data-tab="sheets" onclick="showSection('sheets')" data-i18n="navSheets">📂 المواد والشيتات</button>
@@ -353,7 +362,7 @@
       </div>
     </section>
 
-    <!-- HISTORY OF PUBLIC HEALTH (READY TO READ ONLY) -->
+    <!-- HISTORY -->
     <section id="history" class="page-section">
       <div class="card">
         <h3>📜 تاريخ الصحة العامة</h3>
@@ -375,7 +384,7 @@
       </div>
     </section>
 
-    <!-- FAQ ABOUT PUBLIC HEALTH MAJOR -->
+    <!-- FAQ -->
     <section id="faq" class="page-section">
       <div class="card">
         <h3>❓ أسئلة عن تخصص الصحة العامة</h3>
@@ -392,7 +401,7 @@
       </div>
     </section>
 
-    <!-- CERTIFICATE (STRICT VERIFICATION) -->
+    <!-- CERTIFICATE -->
     <section id="celebrate" class="page-section">
       <div class="card">
         <h3>🎓 إصدار شهادة التكريم الرسمية</h3>
@@ -438,7 +447,7 @@
       </div>
     </section>
 
-    <!-- PROFILE & SECURITY -->
+    <!-- PROFILE -->
     <section id="profile" class="page-section">
       <div class="card">
         <h3>👤 حساب الدكتور / الطالب</h3>
@@ -461,7 +470,7 @@
       </div>
     </section>
 
-    <!-- CUMULATIVE GPA (LAST SECTION) -->
+    <!-- GPA -->
     <section id="gpa" class="page-section">
       <div class="card">
         <h3>🧮 حساب التراكمي (سنة أولى + ثانية)</h3>
@@ -486,7 +495,7 @@
     <a href="https://t.me/publichealthgate" target="_blank">t.me/publichealthgate</a>
   </footer>
 
-  <!-- Auth Modal with Gmail OTP UI + Forgot Password -->
+  <!-- Auth Modal -->
   <div class="modal-backdrop" id="auth-modal">
     <div class="modal-box">
       <div class="modal-header">
@@ -535,7 +544,7 @@
     </div>
   </div>
 
-  <!-- Locked Surprise Modal -->
+  <!-- Surprise Modal -->
   <div class="modal-backdrop" id="surprise-modal">
     <div class="modal-box" style="text-align:center;">
       <div class="modal-header">
@@ -554,7 +563,6 @@
     let currentLang = 'ar';
     let generatedOtp = '';
 
-    // ========== LANGUAGE TOGGLE (AR / EN) ==========
     const I18N = {
       ar: {
         portalName: 'بوابة الصحة العامة', college: 'كلية الصحة العامة • جامعة بنغازي',
@@ -595,7 +603,6 @@
       });
     }
 
-    // ========== LIVE BENGHAZI CLOCK & HIJRI/GREGORIAN ==========
     function updateBenghaziClock() {
       const now = new Date();
       const tz = 'Africa/Tripoli';
@@ -607,7 +614,6 @@
       document.getElementById('live-time').textContent = `Benghazi ${time}`;
     }
 
-    // ========== WEEKLY VERSE & DAILY STUDY TIP ==========
     const WEEKLY_VERSES = [
       { text: '﴿ وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ ﴾', ref: 'سورة آل عمران - 139' },
       { text: '﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ﴾', ref: 'سورة النجم - 39' },
@@ -624,7 +630,6 @@
       'اجعل نيتك نفع الناس بعلمك، فالصحة العامة رسالة إنسانية عظيمة.'
     ];
 
-    // ========== INIT ==========
     window.addEventListener('load', () => {
       setTimeout(() => document.getElementById('splash-screen').classList.add('hide'), 1400);
       updateBenghaziClock();
@@ -658,7 +663,6 @@
       setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // ========== AUTH & OTP ==========
     function getStudent() { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); }
     function saveStudent(d) { localStorage.setItem(USER_KEY, JSON.stringify(d)); }
 
@@ -729,7 +733,6 @@
       renderSubjects();
     }
 
-    // ========== SUBJECTS & SHEETS ==========
     const SHEET_CHECKS = ['قرأته', 'ترجمته', 'راجعته', 'حفظته', 'اختبرت نفسي'];
     function renderSubjects() {
       const s = getStudent();
@@ -796,7 +799,6 @@
       if (sh.checks[ch]) launchConfetti(70);
     }
 
-    // ========== WEEKLY SCHEDULE ==========
     const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
     function renderSchedule() {
       const saved = JSON.parse(localStorage.getItem(SCHED_KEY) || '{}');
@@ -816,7 +818,6 @@
       saved[k] = v; localStorage.setItem(SCHED_KEY, JSON.stringify(saved));
     }
 
-    // ========== FAQ ==========
     function quickFaq(q) { document.getElementById('faq-q').value = q; answerMajorFaq(); }
     function answerMajorFaq() {
       const q = document.getElementById('faq-q').value.trim();
@@ -828,7 +829,6 @@
       box.style.display = 'block'; box.textContent = ans;
     }
 
-    // ========== CERTIFICATE WITH PROOF + JOY SOUND ==========
     function playJoySound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -908,7 +908,6 @@
       a.click();
     }
 
-    // ========== CONFETTI ==========
     function launchConfetti(count = 80) {
       const c = document.getElementById('celebration-canvas');
       const ctx = c.getContext('2d');
@@ -929,7 +928,6 @@
       loop();
     }
 
-    // ========== CUMULATIVE GPA ==========
     function calcCumulative() {
       const y1 = parseFloat(document.getElementById('y1-percent').value);
       const y2 = parseFloat(document.getElementById('y2-percent').value);
@@ -940,17 +938,31 @@
       box.innerHTML = `المعدل التراكمي: <span style="color:var(--gold);">${avg}%</span>`;
     }
 
-    // ========== BACKUP ==========
     function exportBackup() {
-      const s = getStudent(); if (!s) return;
+      const s = getStudent();
+      const schedule = JSON.parse(localStorage.getItem(SCHED_KEY) || '{}');
+      if (!s && !Object.keys(schedule).length) return;
+      const payload = { student: s, schedule };
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }));
-      a.download = `publichealthgate-${s.studentId}.json`; a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = `publichealthgate-${s?.studentId || 'backup'}.json`;
+      a.click();
     }
     function importBackup(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { saveStudent(JSON.parse(ev.target.result)); renderApp(); showToast('تم استرجاع البيانات!'); };
+      r.onload = ev => {
+        const data = JSON.parse(ev.target.result);
+        if (data && (data.student || data.schedule)) {
+          if (data.student) saveStudent(data.student);
+          if (data.schedule) localStorage.setItem(SCHED_KEY, JSON.stringify(data.schedule));
+        } else if (data) {
+          saveStudent(data);
+        }
+        renderSchedule();
+        renderApp();
+        showToast('تم استرجاع البيانات!');
+      };
       r.readAsText(f);
     }
   </script>
