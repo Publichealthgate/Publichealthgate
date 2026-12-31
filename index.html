@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* الشريط العلوي */
     header {
       display: flex;
       justify-content: space-between;
@@ -92,14 +91,12 @@
       color: var(--mint);
     }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 1120px;
       margin: 0 auto;
       padding: 36px 20px 80px;
     }
 
-    /* قسم البطل Hero */
     .hero {
       text-align: center;
       padding: 40px 20px 30px;
@@ -135,7 +132,6 @@
       font-size: 1.05rem;
     }
 
-    /* الشبكة والبطاقات */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -167,7 +163,6 @@
       margin-bottom: 18px;
     }
 
-    /* الحقول والأزرار */
     .input-group { margin-bottom: 14px; }
     .input-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: var(--mint); font-weight: 600; }
     
@@ -232,10 +227,7 @@
     .status-msg.success { display: block; background: rgba(16, 185, 129, 0.2); border: 1px solid var(--emerald); color: var(--mint); }
     .status-msg.error { display: block; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fecaca; }
 
-    /* ================= تصميم الشهادة الاحترافية ================= */
-    .certificate-section {
-      margin-top: 40px;
-    }
+    .certificate-section { margin-top: 40px; }
 
     .certificate-wrapper {
       background: linear-gradient(145deg, #fffdf7 0%, #f4fbf9 100%);
@@ -361,7 +353,6 @@
       background: #fff;
     }
 
-    /* ================= المساعد الذكي (Chatbot) ================= */
     .chat-fab {
       position: fixed;
       bottom: 22px;
@@ -462,7 +453,6 @@
       margin-top: 40px;
     }
 
-    /* إعدادات الطباعة للشهادة */
     @media print {
       header, .hero, .grid, .cert-controls, .chat-fab, .chat-window, footer { display: none !important; }
       body { background: #fff !important; }
@@ -473,11 +463,9 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header>
     <a href="#" class="brand">
       <div class="brand-logo">
-        <!-- شعار SVG احترافي للصحة العامة -->
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#04211e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <path d="M12 8v8M8 12h8"/>
@@ -496,16 +484,13 @@
   </header>
 
   <div class="container">
-    <!-- قسم الترحيب -->
     <section class="hero">
       <div class="badge">🛡️ منصة أكاديمية محمية وموثّقة</div>
       <h2>بوابة الصحة العامة للعلم والابتكار</h2>
       <p>منصة تفاعلية آمنة تتيح التحقق الفوري عبر البريد الإلكتروني (Gmail)، وإصدار شهادات رقمية موثّقة بالشعار، والإجابة الذكية على استفساراتكم من مصادر علمية موثوقة.</p>
     </section>
 
-    <!-- شبكة التحقق الآمن وحالة المستخدم -->
     <section id="auth-section" class="grid">
-      <!-- بطاقة تسجيل الدخول عبر رابط Gmail -->
       <div class="card">
         <h3>🔐 التحقق الآمن عبر Gmail</h3>
         <p class="desc">أدخل بريدك الإلكتروني في Gmail ليصلك رابط دخول سري وفريد (Magic Link) لضمان أعلى درجات الخصوصية والأمان.</p>
@@ -518,7 +503,6 @@
         <div id="authStatus" class="status-msg"></div>
       </div>
 
-      <!-- بطاقة حالة الحساب والمصادر -->
       <div class="card">
         <h3>👤 حالة الجلسة الأكاديمية</h3>
         <p class="desc">بعد الضغط على رابط التحقق في تطبيق Gmail، سيظهر حسابك الموثّق هنا لتفعيل جميع مزايا البوابة.</p>
@@ -529,7 +513,6 @@
       </div>
     </section>
 
-    <!-- قسم الشهادة الرقمية الاحترافية -->
     <section id="cert-section" class="certificate-section">
       <div class="card cert-controls">
         <h3>🎓 إصدار وتخصيص الشهادة الرقمية</h3>
@@ -550,13 +533,11 @@
         </div>
       </div>
 
-      <!-- تصميم الشهادة -->
       <div class="certificate-wrapper">
         <div class="cert-outer-border">
           <div class="cert-inner-border">
             <div class="cert-header">
               <div class="cert-logo-box">
-                <!-- يمكنك استبدال هذا SVG بوسم <img src="رابط_شعارك"> إن رغبت -->
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   <path d="M12 8v8M8 12h8"/>
@@ -599,7 +580,6 @@
     </section>
   </div>
 
-  <!-- زر ونافذة المساعد الذكي -->
   <button class="chat-fab" onclick="toggleChat()" title="المساعد الذكي">💬</button>
   <div class="chat-window" id="chatWindow">
     <div class="chat-header">
@@ -619,27 +599,23 @@
     © 2026 Public Health Gate — جميع الحقوق محفوظة | بوابة أكاديمية آمنة وموثّقة
   </footer>
 
-  <!-- ================= البرمجة ================= -->
   <script>
-    /* 1. إعدادات Firebase (استبدلي القيم التالية بقيم مشروعك في Firebase) */
+    /* 1. إعدادات Firebase مدمجة وجاهزة */
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyBf_9kCDCln2qFKrlS7MZBsbG5iYifMjPk",
+      authDomain: "publichealthgate.firebaseapp.com",
+      projectId: "publichealthgate",
+      storageBucket: "publichealthgate.firebasestorage.app",
+      messagingSenderId: "78879340331",
+      appId: "1:78879340331:web:55e11af8759283ac1b376e",
+      measurementId: "G-CNQ7RZMY3B"
     };
 
-    let auth = null;
-    try {
-      if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-        firebase.initializeApp(firebaseConfig);
-        auth = firebase.auth();
-        checkIncomingMagicLink();
-        auth.onAuthStateChanged(user => updateUserUI(user));
-      }
-    } catch (e) { console.warn("Firebase waiting for config"); }
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    checkIncomingMagicLink();
+    auth.onAuthStateChanged(user => updateUserUI(user));
 
     function sendMagicLink() {
       const email = document.getElementById('userEmail').value.trim();
@@ -647,11 +623,6 @@
       if (!email || !email.includes('@')) {
         status.className = 'status-msg error';
         status.textContent = 'الرجاء إدخال بريد Gmail صحيح.';
-        return;
-      }
-      if (!auth) {
-        status.className = 'status-msg error';
-        status.textContent = 'يرجى وضع مفاتيح firebaseConfig في الكود لتفعيل إرسال رابط التحقق الفعلي على Gmail.';
         return;
       }
       const actionCodeSettings = {
@@ -671,7 +642,7 @@
     }
 
     function checkIncomingMagicLink() {
-      if (auth && auth.isSignInWithEmailLink(window.location.href)) {
+      if (auth.isSignInWithEmailLink(window.location.href)) {
         let email = window.localStorage.getItem('emailForSignIn');
         if (!email) email = window.prompt('يرجى تأكيد بريدك الإلكتروني لإكمال التحقق:');
         if (email) {
@@ -694,7 +665,7 @@
       }
     }
 
-    function signOutUser() { if (auth) auth.signOut(); }
+    function signOutUser() { auth.signOut(); }
 
     /* 2. وظائف الشهادة الرقمية */
     document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-LY');
